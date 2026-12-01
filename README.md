@@ -2,7 +2,7 @@
 
 **Close the chat. Pick up the work in another agent.**
 
-Park Work is a small, open-source skill for Claude Code and Codex. It saves the current task to one `PARK.md` per Git worktree. A fresh session can read the note, check what changed, and continue the next step.
+Park Work is a small, open-source skill for Claude Code, Codex, and OpenCode. It saves the current task to one `PARK.md` per Git worktree. A fresh session can read the note, check what changed, and continue the next step.
 
 ```text
 Codex       Parked a zero-cap regression test from tasks.md.
@@ -10,11 +10,11 @@ Claude Code Resumed, added the test, and parked again. 5 tests passed.
 Codex       Matched the diff fingerprint, reran the tests, and closed the task.
 ```
 
-That round trip ran in a local Git repo, with a fresh Claude Code session in the middle. Both agents used the same file. [See the recorded handoff](examples/round-trip.md).
+That round trip ran in a local Git repo, with a fresh Claude Code session in the middle. Both agents used the same file. [See the recorded handoff](examples/round-trip.md). A separate OpenCode test resumed a Codex checkpoint, added a regression test, and parked the result in the same file for Codex to verify.
 
 ## Point your agent here
 
-Paste this into Claude Code or Codex from the project where you want to use Park Work. Replace `<repo URL>` with the link to this repository.
+Paste this into Claude Code, Codex, or OpenCode from the project where you want to use Park Work. Replace `<repo URL>` with the link to this repository.
 
 ```text
 Install Park Work in this project from <repo URL>.
@@ -31,6 +31,9 @@ Clone this repository. In the project where you want to try the skill, copy the 
 | --- | --- | --- |
 | Claude Code | `.claude/skills/park-work/` | `/park-work` |
 | Codex | `.agents/skills/park-work/` | `$park-work` |
+| OpenCode | `.opencode/skills/park-work/` | Ask it to use the `park-work` skill |
+
+OpenCode also discovers project skills under `.claude/skills/` and `.agents/skills/`. If Park Work is already installed in either location, use that copy. [OpenCode skill discovery](https://opencode.ai/docs/skills/#discovery)
 
 Start a session in that project. Ask the first agent to park, then open a fresh session in the **same worktree** and ask it to resume:
 
