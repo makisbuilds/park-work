@@ -56,6 +56,40 @@ When you pause again, use the same command. The current checkpoint is replaced, 
 
 A branch and commit can stay the same while an unstaged file changes. Park Work asks the next agent to inspect the diff and compare any recorded fingerprints before relying on an earlier check. A parked note references your files, so the next agent needs access to the same checkout or an equivalent copy with those edits.
 
+## Check a parked handoff from the terminal
+
+The optional Rust CLI uses Git and the same Markdown note as the skill. Install it with Cargo:
+
+```sh
+cargo install --git https://github.com/makisbuilds/park-work --locked
+```
+
+If you have a local checkout of Park Work, use `cargo install --path . --locked` in that checkout. Then run these commands from the project you're checking:
+
+```sh
+park check
+park check --json
+```
+
+Run it anywhere in the worktree. It finds `PARK.md` (or `park.md`), compares the branch, full commit, and recorded fingerprint, and shows the next action. The CLI displays the note as data and leaves the worktree untouched.
+
+To record evidence for a check, run `park fingerprint` before and after the check. If the two fingerprints and HEAD match, put the fingerprint in the note under `## Worktree`:
+
+```markdown
+- Branch: main
+- HEAD: <full commit ID>
+- Check fingerprint: `<output of park fingerprint>`
+```
+
+Record the actual command and outcome under `## Last check`. The fingerprint covers staged and unstaged tracked Git diffs separately. Files outside that scope, including ordinary untracked and ignored files, environment variables, dependencies, and external state, can still affect the result. Older or differently formatted fingerprints remain available to the agent. The CLI treats them as unverified.
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | The recorded branch, full HEAD, and tracked-diff fingerprint match |
+| `1` | Recorded worktree state differs |
+| `2` | There is insufficient comparable evidence |
+| `3` | The command could not run, for example because the note is missing |
+
 ## Share a handoff that almost worked
 
 If the skill sent an agent to the wrong worktree, lost the next action, or trusted a stale check, open an issue with a small anonymised example. Include what you expected the next agent to do and what it actually did.
