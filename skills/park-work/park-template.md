@@ -4,10 +4,12 @@
 
 ## Worktree
 
-- Path
-- Branch and full HEAD
+- Path: <worktree path>
+- Branch: <branch name>
+- HEAD: <full commit ID>
 - Relevant tracked and untracked changes
-- Optional diff or file fingerprints and their scope
+- Check fingerprint: <optional park fingerprint observed before and after the check>
+- Other diff or file fingerprints and their scope, if available
 
 ## Progress and decisions
 
